@@ -156,7 +156,14 @@ export class Calculator {
     const hasLeftNoOperator = !isLeftUnset && isOperatorUnset;
 
     // left 未設定で operator を押した場合
-    if (isRightUnset || isLeftUnset || hasLeftNoOperator) {
+    if (isLeftUnset) {
+      // 最後の演算子に置換（多重演算子対策)
+      this.operator = operation;
+      return;
+    }
+
+    // right または、operator未設定で operator を押した場合
+    if (isRightUnset || hasLeftNoOperator) {
       // 最後の演算子に置換（多重演算子対策)
       this.operator = operation;
       this.state = "OperatorEntered";
