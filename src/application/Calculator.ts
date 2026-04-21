@@ -224,6 +224,7 @@ export class Calculator {
     if (
       this.left !== null &&
       this.operator !== null &&
+      this.right !== null &&
       !this.buffer.isEmpty()
     ) {
       const action = this.operator;
