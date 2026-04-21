@@ -25,7 +25,7 @@ export class NumberFormatter {
     // 表示されている値の桁数をチェックする
     // falseの場合は、最大桁数に合うように整形する
     if (!this.fits(formatValue)) {
-      displayValue = formatValue.toExponential(1);
+      displayValue = formatValue.toExponential(4);
       // trueの場合は、何もせずにそのまま代入
     } else {
       displayValue = String(formatValue);

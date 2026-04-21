@@ -809,7 +809,7 @@ describe("Calculator handleDigit", () => {
       (calculator as any)[method](arg);
     });
 
-    expect(calculator.buffer.getValue()).toBe("0.666666e+");
+    expect(calculator.buffer.getValue()).toBe("6.6667e-1");
   });
 
   test("53", () => {
