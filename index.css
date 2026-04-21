@@ -1,3 +1,4 @@
+/* 電卓全体（外枠） */
 #calculator-hole {
   width: 300px;
   height: 300px;
@@ -5,6 +6,7 @@
   border-radius: 10%;
 }
 
+/* 電卓の下半分（背景色付きエリア） */
 div#calculator-hole-under {
   width: 300px;
   font-weight: bold;
@@ -12,11 +14,13 @@ div#calculator-hole-under {
   margin: 0 auto;
 }
 
+/* 電卓の上半分（画面部分の背景） */
 #calculator-hole-above {
   background-color: #556fb5;
   padding: 5%;
 }
 
+/* 電卓の表示画面部分 */
 #screen {
   width: 90%;
   margin: 0 auto;
@@ -26,11 +30,12 @@ div#calculator-hole-under {
   font-size: 30px;
 }
 
-/* エラー時だけ赤く */
+/* エラー表示時の画面文字色（赤） */
 #screen.error {
   color: red;
 }
 
+/* 各ボタンの基本スタイル（背景色、文字色、大きさ等） */
 #keys button {
   background-color: #556fb5;
   color: aliceblue;
@@ -41,23 +46,27 @@ div#calculator-hole-under {
   font-size: 20px;
 }
 
+/* ボタンを内包するdivの幅調整 */
 #keys div,
 div#keys-large {
   width: 100%;
   margin: 0 auto;
 }
 
+/* ボタン群をまとめた部分の幅と余白 */
 div#keys {
   width: 84%;
   padding: 10px;
   margin: 0 auto;
 }
 
+/* 大きいボタン用の設定 */
 #keys #keys-large button {
   width: 45%;
   text-align: center;
 }
 
+/* ボタンにマウスを乗せた時の効果 */
 #keys button.keys-button:hover {
   background-color: orange;
 }
