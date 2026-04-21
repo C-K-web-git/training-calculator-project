@@ -6,6 +6,7 @@ import type { Operation } from "../domain/Operation";
 import { CalcState } from "./CalcState";
 import { ERROR_MESSAGE } from "../utility/Config";
 import type { IDisplay } from "../ui/DomDisplay";
+import { DivisionByZeroError } from "../utility/DivisionByZeroError";
 
 /**
  * モジュール名:
@@ -135,7 +136,7 @@ export class Calculator {
    * @returns なし
    */
   public handleDecimalPoint(): void {
-      this.buffer.pushDecimal();
+    this.buffer.pushDecimal();
   }
 
   /**
@@ -201,6 +202,9 @@ export class Calculator {
               this.handleError();
             }
           } catch (error) {
+            if (error instanceof DivisionByZeroError) {
+              console.error(error);
+            }
             this.handleError();
           }
         }
@@ -238,6 +242,9 @@ export class Calculator {
         }
         // 計算時の0除算は例外で表現
       } catch (error) {
+        if (error instanceof DivisionByZeroError) {
+          console.error(error);
+        }
         this.handleError();
       }
     } else {

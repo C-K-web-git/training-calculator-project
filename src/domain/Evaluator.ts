@@ -35,7 +35,7 @@ export class Evaluator {
         return a * b;
       case "Divide":
         if (b === 0) {
-          throw new DivisionByZeroError(ERROR_MESSAGE);
+          throw new DivisionByZeroError();
         }
         return a / b;
     }
