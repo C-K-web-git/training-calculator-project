@@ -37,7 +37,7 @@ export class KeyMapper {
    *
    * @returns {KeyToken}  整形結果
    */
-  public resolve(value: string, kind: KeyToken["kind"]): KeyToken | undefined {
+  public resolve(kind: KeyToken["kind"], value?: string): KeyToken | undefined {
     if (kind === "digit") {
       this.keyMap.set("digit", { kind: "digit", value: Number(value) });
     }
@@ -45,7 +45,7 @@ export class KeyMapper {
       this.keyMap.set("decimal", { kind: "decimal" });
     }
     if (kind === "op") {
-      const opValue = this.opMap[value] ?? "Add";
+      const opValue = this.opMap[value ?? ""] ?? "Add";
       this.keyMap.set("op", { kind: "op", value: opValue });
     }
     if (kind === "equal") {

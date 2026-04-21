@@ -48,9 +48,9 @@ if (el != null && displayEl != null) {
     const kind = target.dataset.kind;
     const value = target.dataset.value;
 
-    if (kind != null && value != null) {
+    if (kind != null) {
       // キーの種類と値から対応するトークンを取得
-      const token = keyMapper.resolve(value, kind as KeyToken["kind"]);
+      const token = keyMapper.resolve(kind as KeyToken["kind"], value);
       if (token !== undefined) {
         // キー種別によって現在の入力状態を更新
         if (token.kind === "digit" || token.kind === "op") {
