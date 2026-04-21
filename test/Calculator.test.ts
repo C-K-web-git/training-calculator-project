@@ -117,7 +117,7 @@ describe("Calculator handleDigit", () => {
       {
         method: "handleDecimalPoint",
         arg: "",
-        expectedState: "InputtingFirst",
+        expectedState: "Ready",
       },
       { method: "handleDigit", arg: "1", expectedState: "InputtingFirst" },
     ];
@@ -546,7 +546,7 @@ describe("Calculator handleDigit", () => {
       {
         method: "handleDecimalPoint",
         arg: "",
-        expectedState: "InputtingFirst",
+        expectedState: "Error",
       },
     ];
 

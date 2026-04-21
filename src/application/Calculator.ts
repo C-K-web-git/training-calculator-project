@@ -135,12 +135,7 @@ export class Calculator {
    * @returns なし
    */
   public handleDecimalPoint(): void {
-    if (this.state === "Ready" || this.state === "Error") {
       this.buffer.pushDecimal();
-      this.state = "InputtingFirst";
-    } else {
-      // 既に小数点が存在する場合は無視
-    }
   }
 
   /**
